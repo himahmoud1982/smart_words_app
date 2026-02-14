@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "420822810582",
+    "firebase_url": "https://smart-words-de110-default-rtdb.firebaseio.com",
+    "project_id": "smart-words-de110",
+    "storage_bucket": "smart-words-de110.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:420822810582:android:eb999af42eb52c46476e77",
+        "android_client_info": {
+          "package_name": "com.smartwords.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "420822810582-h8qkk6stn0jg93mr86li08rl3ba8no9r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDr1I44xrMpahTjU4jLJ4EStZ_y1OZsV_Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "420822810582-h8qkk6stn0jg93mr86li08rl3ba8no9r.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "420822810582-2ff24fb7tmoi2kvlj330m9mn39kpmgj5.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.smartwords.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

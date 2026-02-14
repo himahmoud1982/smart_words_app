@@ -1,0 +1,82 @@
+# ═══════════════════════════════════════════════════════════════
+# 🎨 FLUTTER NATIVE SPLASH CONFIGURATION
+# ═══════════════════════════════════════════════════════════════
+# This file configures the splash screen for Android and iOS
+# Run: flutter pub run flutter_native_splash:create
+# ═══════════════════════════════════════════════════════════════
+
+flutter_native_splash:
+  # ═══════════════════════════════════════════════════════════════
+  # 🎨 BACKGROUND COLOR
+  # ═══════════════════════════════════════════════════════════════
+  # Lavender Gradient theme - matches Flutter splash screen
+  color: "#9575CD"
+  
+  # ═══════════════════════════════════════════════════════════════
+  # 🖼️ SPLASH IMAGE
+  # ═══════════════════════════════════════════════════════════════
+  # New modern logo with Red "M" inside brain orb
+  # Recommended size: 1024x1024px for best quality
+  image: "assets/images/app_logo.png"
+  
+  # ═══════════════════════════════════════════════════════════════
+  # 📱 BRANDING MODE
+  # ═══════════════════════════════════════════════════════════════
+  # Options: bottom, center, or none
+  # 'bottom' places the image at the bottom of the screen
+  # 'center' places the image in the center of the screen
+  branding_mode: center
+  
+  # ═══════════════════════════════════════════════════════════════
+  # 🤖 ANDROID CONFIGURATION
+  # ═══════════════════════════════════════════════════════════════
+  android: true
+  
+  # Android 12+ (API 31+) splash screen configuration
+  android_12:
+    # Background color for Android 12+ splash screen
+    color: "#9575CD"
+    
+    # Icon for Android 12+ (handles circular crop correctly)
+    # Recommended size: 288x288px
+    image: "assets/images/app_logo.png"
+    
+    # Icon background color (for monochrome icon)
+    icon_background_color: "#9575CD"
+    
+    # Branding image for Android 12+ (optional)
+    # branding: "assets/images/branding.png"
+  
+  # ═══════════════════════════════════════════════════════════════
+  # 🍎 IOS CONFIGURATION
+  # ═══════════════════════════════════════════════════════════════
+  ios: true
+  
+  # ═══════════════════════════════════════════════════════════════
+  # 🌐 WEB CONFIGURATION
+  # ═══════════════════════════════════════════════════════════════
+  web: false
+  
+  # ═══════════════════════════════════════════════════════════════
+  # ⚙️ ADDITIONAL SETTINGS
+  # ═══════════════════════════════════════════════════════════════
+  
+  # Keep the splash screen visible while app is loading
+  # This removes the Flutter logo that appears during engine initialization
+  fullscreen: true
+  
+  # Android: Use the splash screen as the launch screen
+  android_gravity: center
+  
+  # iOS: Use the splash screen as the launch screen
+  ios_content_mode: center
+  
+  # ═══════════════════════════════════════════════════════════════
+  # 📋 NOTES
+  # ═══════════════════════════════════════════════════════════════
+  # 1. Make sure your splash images exist in the assets/images/ folder
+  # 2. Run 'flutter pub get' first to ensure dependencies are installed
+  # 3. Run 'flutter pub run flutter_native_splash:create' to generate splash screens
+  # 4. Clean and rebuild your project after generating splash screens
+  # 5. For Android 12+, the icon should be a monochrome version of your logo
+  # ═══════════════════════════════════════════════════════════════

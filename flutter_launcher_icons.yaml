@@ -1,0 +1,70 @@
+# ═══════════════════════════════════════════════════════════════
+# 🎨 FLUTTER LAUNCHER ICONS CONFIGURATION
+# ═══════════════════════════════════════════════════════════════
+# This file configures the generation of app icons for Android and iOS
+# Run: flutter pub run flutter_launcher_icons
+# ═══════════════════════════════════════════════════════════════
+
+flutter_launcher_icons:
+  # ═══════════════════════════════════════════════════════════════
+  # 📱 ANDROID CONFIGURATION
+  # ═══════════════════════════════════════════════════════════════
+  android: true
+  image_path: "assets/images/app_logo.png"
+  
+  # Adaptive icons for Android 8.0+
+  adaptive_icon_background: "#1A1A2E"
+  adaptive_icon_foreground: "assets/images/app_logo.png"
+  
+  # Remove the alpha channel from the adaptive icon background
+  adaptive_icon_background_remove_alpha: true
+  
+  # ═══════════════════════════════════════════════════════════════
+  # 🍎 IOS CONFIGURATION
+  # ═══════════════════════════════════════════════════════════════
+  ios: true
+  image_path_ios: "assets/images/app_logo.png"
+  
+  # Remove the alpha channel from the iOS icon
+  remove_alpha_ios: true
+  
+  # ═══════════════════════════════════════════════════════════════
+  # 🌐 WEB CONFIGURATION (Optional)
+  # ═══════════════════════════════════════════════════════════════
+  web:
+    generate: true
+    image_path: "assets/images/app_logo.png"
+    background_color: "#1A1A2E"
+    theme_color: "#1A1A2E"
+  
+  # ═══════════════════════════════════════════════════════════════
+  # 🪟 WINDOWS CONFIGURATION (Optional)
+  # ═══════════════════════════════════════════════════════════════
+  windows:
+    generate: false
+    image_path: "assets/images/app_logo.png"
+    icon_size: 48
+  
+  # ═══════════════════════════════════════════════════════════════
+  # 🐧 LINUX CONFIGURATION (Optional)
+  # ═══════════════════════════════════════════════════════════════
+  linux:
+    generate: false
+    image_path: "assets/images/app_logo.png"
+  
+  # ═══════════════════════════════════════════════════════════════
+  # 📋 ICON SIZES
+  # ═══════════════════════════════════════════════════════════════
+  # Android will generate icons for all required sizes:
+  # - mipmap-mdpi (48x48)
+  # - mipmap-hdpi (72x72)
+  # - mipmap-xhdpi (96x96)
+  # - mipmap-xxhdpi (144x144)
+  # - mipmap-xxxhdpi (192x192)
+  # - adaptive-icon (any size)
+  #
+  # iOS will generate icons for all required sizes:
+  # - iPhone (60x60, 120x120, 180x180)
+  # - iPad (76x76, 152x152)
+  # - App Store (1024x1024)
+  # ═══════════════════════════════════════════════════════════════

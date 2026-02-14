@@ -1,0 +1,230 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ============================================
+    // LAYER 2: FIRESTORE SECURITY RULES
+    // ============================================
+    
+    // DEFAULT: Deny all access by default
+    allow read, write: if false;
+    
+    // ============================================
+    // USERS COLLECTION
+    // ============================================
+    match /users/{userId} {
+      // READ: Allow authenticated users to read user data
+      // This is needed for Leaderboards and PvP features
+      allow read: if request.auth != null;
+      
+      // WRITE: Only the owner can write their own data
+      allow create, update: if request.auth != null && 
+                            request.auth.uid == userId &&
+                            _validateUserData(request.resource.data);
+      
+      // DELETE: Deny deletion (users should be deactivated, not deleted)
+      allow delete: if false;
+      
+      // Subcollections
+      match /{subcollection=**} {
+        // Inherit parent rules for subcollections
+        allow read: if request.auth != null;
+        allow create, update: if request.auth != null && 
+                              request.auth.uid == userId;
+        allow delete: if false;
+      }
+    }
+    
+    // ============================================
+    // PUZZLES COLLECTION
+    // ============================================
+    match /puzzles/{puzzleId} {
+      // READ: Allow everyone (or authenticated users)
+      allow read: if true;
+      
+      // WRITE: DENY - Only Admin SDK can write via seeding/dashboard
+      allow write: if false;
+    }
+    
+    // ============================================
+    // CHAPTERS COLLECTION
+    // ============================================
+    match /chapters/{chapterId} {
+      // READ: Allow everyone (or authenticated users)
+      allow read: if true;
+      
+      // WRITE: DENY - Only Admin SDK can write via seeding/dashboard
+      allow write: if false;
+    }
+    
+    // ============================================
+    // CONFIG COLLECTION
+    // ============================================
+    match /config/{configId} {
+      // READ: Allow everyone (or authenticated users)
+      allow read: if true;
+      
+      // WRITE: DENY - Only Admin SDK can write via seeding/dashboard
+      allow write: if false;
+    }
+    
+    // ============================================
+    // SECURITY LOGS COLLECTION
+    // ============================================
+    match /security_logs/{logId} {
+      // CREATE: Allow authenticated users to report suspicious activity
+      allow create: if request.auth != null &&
+                     _validateSecurityLog(request.resource.data);
+      
+      // READ: DENY - Only admins should read security logs
+      allow read: if false;
+      
+      // UPDATE: DENY - Security logs should be immutable
+      allow update: if false;
+      
+      // DELETE: DENY - Security logs should be immutable
+      allow delete: if false;
+    }
+    
+    // ============================================
+    // TRANSACTIONS COLLECTION (for economy tracking)
+    // ============================================
+    match /transactions/{transactionId} {
+      // CREATE: Allow authenticated users to create transactions
+      allow create: if request.auth != null &&
+                     _validateTransaction(request.resource.data);
+      
+      // READ: DENY - Only admins should read transaction logs
+      allow read: if false;
+      
+      // UPDATE: DENY - Transactions should be immutable
+      allow update: if false;
+      
+      // DELETE: DENY - Transactions should be immutable
+      allow delete: if false;
+    }
+    
+    // ============================================
+    // LEADERBOARDS COLLECTION
+    // ============================================
+    match /leaderboards/{leaderboardId} {
+      // READ: Allow authenticated users to read leaderboards
+      allow read: if request.auth != null;
+      
+      // WRITE: DENY - Leaderboards are managed by admin functions
+      allow write: if false;
+    }
+    
+    // ============================================
+    // ARENA MATCHES COLLECTION
+    // ============================================
+    match /arena_matches/{matchId} {
+      // READ: Allow authenticated users to read match data
+      allow read: if request.auth != null;
+      
+      // CREATE: Allow authenticated users to create matches
+      allow create: if request.auth != null &&
+                     _validateArenaMatch(request.resource.data);
+      
+      // UPDATE: Allow participants to update their own match data
+      allow update: if request.auth != null &&
+                     _isMatchParticipant(request.auth.uid, request.resource.data);
+      
+      // DELETE: DENY - Matches should be archived, not deleted
+      allow delete: if false;
+    }
+    
+    // ============================================
+    // DAILY CHALLENGES COLLECTION
+    // ============================================
+    match /daily_challenges/{challengeId} {
+      // READ: Allow everyone (or authenticated users)
+      allow read: if true;
+      
+      // WRITE: DENY - Only Admin SDK can write
+      allow write: if false;
+    }
+    
+    // ============================================
+    // ACHIEVEMENTS COLLECTION
+    // ============================================
+    match /achievements/{achievementId} {
+      // READ: Allow everyone (or authenticated users)
+      allow read: if true;
+      
+      // WRITE: DENY - Only Admin SDK can write
+      allow write: if false;
+    }
+    
+    // ============================================
+    // VALIDATION FUNCTIONS
+    // ============================================
+    
+    // Validate user data structure and types
+    function _validateUserData(data) {
+      return data.profile is map &&
+             data.currency is map &&
+             data.energy is map &&
+             data.progress is map &&
+             _validateCurrency(data.currency) &&
+             _validateEnergy(data.energy);
+    }
+    
+    // Validate currency fields (coins and diamonds must be integers)
+    function _validateCurrency(currency) {
+      return currency.coins is int &&
+             currency.coins >= 0 &&
+             currency.diamonds is int &&
+             currency.diamonds >= 0 &&
+             currency.arena_tickets is int &&
+             currency.arena_tickets >= 0;
+    }
+    
+    // Validate energy fields
+    function _validateEnergy(energy) {
+      return energy.current_hearts is int &&
+             energy.current_hearts >= 0 &&
+             energy.max_hearts is int &&
+             energy.max_hearts > 0;
+    }
+    
+    // Validate security log structure
+    function _validateSecurityLog(log) {
+      return log.event_type is string &&
+             log.event_type in ['impossible_time', 'impossible_score', 'suspicious_activity', 'cheat_detected'] &&
+             log.timestamp is timestamp &&
+             log.user_id is string &&
+             log.level_number is int &&
+             log.details is map;
+    }
+    
+    // Validate transaction structure
+    function _validateTransaction(transaction) {
+      return transaction.type is string &&
+             transaction.type in ['earn', 'spend', 'purchase', 'reward'] &&
+             transaction.amount is int &&
+             transaction.amount >= 0 &&
+             transaction.currency_type is string &&
+             transaction.currency_type in ['coins', 'diamonds', 'arena_tickets'] &&
+             transaction.balance_before is int &&
+             transaction.balance_before >= 0 &&
+             transaction.balance_after is int &&
+             transaction.balance_after >= 0 &&
+             transaction.timestamp is timestamp;
+    }
+    
+    // Validate arena match structure
+    function _validateArenaMatch(match) {
+      return match.player1_id is string &&
+             match.player2_id is string &&
+             match.status is string &&
+             match.status in ['waiting', 'active', 'completed', 'abandoned'] &&
+             match.created_at is timestamp;
+    }
+    
+    // Check if user is a match participant
+    function _isMatchParticipant(uid, match) {
+      return match.player1_id == uid || match.player2_id == uid;
+    }
+  }
+}
